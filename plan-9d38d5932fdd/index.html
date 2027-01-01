@@ -73,6 +73,11 @@ nav button.on{background:#f3e6ee;color:var(--plum)}nav svg{width:21px;height:21p
 .m{max-width:85%;padding:10px 13px;border-radius:17px;font-size:14.5px;white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
 .m.u{align-self:flex-end;background:var(--plum);border-color:var(--plum);color:#fff;border-radius:17px 17px 5px 17px}
 .cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cf input{padding:11px 16px;border-radius:99px;font-size:16px}.cf button{flex:none;width:46px;height:46px;border-radius:50%;background:var(--plum);color:#fff;font-size:18px}
+.sos{display:block;width:100%;text-align:left;margin:0 0 16px;padding:16px 20px;border-radius:24px;background:linear-gradient(135deg,#c0684e,#9d4b3c);color:#fff;box-shadow:0 12px 28px rgba(157,75,60,.3)}.sos b{display:block;font:700 18px var(--serif)}.sos span{font-size:13px;opacity:.9}
+.breath{width:150px;height:150px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f6ead6 35%,#ecd29a);font:700 40px var(--serif);color:var(--plum2)}
+.breath.go{animation:br 10s ease-in-out 6}@keyframes br{0%{transform:scale(.75)}40%{transform:scale(1.12)}100%{transform:scale(.75)}}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}.scale button{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);font-weight:700}.scale button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.meter{height:10px;border-radius:9px;background:#f0e6d6;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -142,12 +147,19 @@ function home(){
   setNav('home');const t=today(),n=count(),p=PAIN[S.prof.pain],d=D.days[t];
   render(hero('hero')+`<div class="lift">
   <div class="card progress"><div class="ring" style="--p:${n/28*100}"><i>${n}</i></div><div><h2>${S.prof.name?esc(S.prof.name):'Το προσωπικό σου πλάνο'}</h2><div class="mut">${n} από 28 ημέρες · με έμφαση ${p[0]}</div></div></div>
+  <button class="sos" id="fight"><b>⏸ Μόλις τσακωθήκαμε</b><span>Παύση 60″ πριν πεις κάτι</span></button>
   <div class="card today"><img src="img/d${pad(t)}.jpg" alt=""><div><span class="kicker">${n===28?'Ολοκλήρωσες το πλάνο':'Σήμερα · Ημέρα '+(t+1)+' · 5 λεπτά'}</span><h2 style="margin-top:6px">${esc(d[0])}</h2><p class="mut">${esc(d[1])}</p><button class="btn" id="go">Ξεκίνα τη σημερινή ημέρα →</button></div></div>
   <div class="card">${profileTips().map(x=>`<p class="mut">${x}</p>`).join('')}<button class="btn ghost" id="sos">Για ${p[1]}: ημέρες ${p[2]+1} και ${p[3]+1}</button></div>
   <div class="card solo"><span class="kicker">Η μέθοδος</span><h3 style="margin:6px 0">«Μικρές Γέφυρες 5'»</h3><p class="mut">Η <b>Σιωπηλή Απομάκρυνση</b> είναι όταν η καθημερινότητα κάνει τις κουβέντες μόνο πρακτικά θέματα και δύο άνθρωποι που νοιάζονται καταλήγουν σαν συγκάτοικοι. Δεν λύνεται με μία μεγάλη συζήτηση, αλλά με μία μικρή γέφυρα 5 λεπτών την ημέρα.</p></div>
   ${D.weeks.map((w,k)=>`<div class="card week">${cover('w'+(k+1),'Εβδομάδα '+(k+1),w[0])}<p class="mut">${w[1]}</p><div class="days">${[0,1,2,3,4,5,6].map(j=>{const i=k*7+j;return `<button class="d ${S.done[i]?'done':i===t?'now':''}" data-d="${i}">${i+1}</button>`}).join('')}</div></div>`).join('')}
+  ${count()>=7||S.week?`<div class="card"><span class="kicker">Εβδομαδιαίος απολογισμός</span><h3 style="margin:6px 0">Δες πόσο προχώρησες</h3><button class="btn" id="wk">${S.week&&S.week[week()]?'Δες τα αποτελέσματα':'3 γρήγορες ερωτήσεις'}</button></div>`:`<div class="card"><span class="kicker">Εβδομαδιαίος απολογισμός</span><p class="mut">Ανοίγει μόλις ολοκληρώσεις 7 ημέρες (${count()}/7).</p></div>`}
+  <div class="card"><h3>Καθημερινή υπενθύμιση</h3><p class="mut">Διάλεξε ώρα και πρόσθεσέ τη στο ημερολόγιο του κινητού σου για 28 ημέρες.</p><input type="time" id="tm" value="${S.time||'21:00'}"><button class="btn" id="ics">Ημερολόγιο iPhone / άλλο</button><button class="btn ghost" id="gc">Google Calendar</button></div>
   <div class="card"><h3>Βάλ’ το στην αρχική οθόνη</h3><p class="mut"><b>iPhone (Safari):</b> κουμπί κοινοποίησης → «Προσθήκη στην οθόνη Αφετηρίας».<br><b>Android (Chrome):</b> μενού ⋮ → «Προσθήκη στην αρχική οθόνη».</p><a class="btn ghost" href="mazi-xana-28.pdf" download>Κατέβασε όλο το πλάνο σε PDF</a></div></div>`);
   document.getElementById('go').onclick=()=>day(t);
+  document.getElementById('fight').onclick=sos;
+  const wk=document.getElementById('wk');if(wk)wk.onclick=()=>{const w=week();S.week&&S.week[w]?summary(w):checkin(w)};
+  const tm=document.getElementById('tm'),rem=g=>{S.time=tm.value||'21:00';save();calendar(S.time,g)};
+  document.getElementById('ics').onclick=()=>rem(false);document.getElementById('gc').onclick=()=>rem(true);
   document.getElementById('sos').onclick=()=>day(p[2]);
   app.querySelectorAll('.d').forEach(b=>b.onclick=()=>day(+b.dataset.d));
 }
@@ -181,7 +193,7 @@ function day(i){
   app.querySelector('.back').onclick=home;
   document.getElementById('note').oninput=e=>{S.note[i]=e.target.value;save()};
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.feel[i]=+b.dataset.f;save();app.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b))});
-  document.getElementById('done').onclick=()=>{if(S.done[i])delete S.done[i];else S.done[i]=1;save();home()};
+  document.getElementById('done').onclick=()=>{const add=!S.done[i];if(add)S.done[i]=1;else delete S.done[i];save();add&&count()%7===0?checkin(week()):home()};
   player(i);bindCopy();
 }
 const SIT=['d11','d12','d24','d18','d03','d02'];
@@ -191,6 +203,47 @@ function say(){
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const k=+b.dataset.g,g=D.phrases[k];
     render(`<button class="back" aria-label="Πίσω">←</button>`+hero(SIT[k])+`<div class="lift"><h1 style="margin-bottom:16px">${g[0]}</h1>`+g[2].map(p=>quote('',p)).join('')+'</div>');
     app.querySelector('.back').onclick=say;bindCopy()});
+}
+let tick=null;
+function sos(){
+  clearInterval(tick);setNav('home');
+  const L=['Κράτα την αναπνοή χαμηλά. Μην απαντήσεις ακόμα.','Χαλάρωσε τους ώμους και το σαγόνι.','Σκέψου: τι φοβήθηκες πραγματικά;','Διάλεξε μία ήρεμη πρόταση, όχι τρεις.'];
+  const F=['Θέλω να σε ακούσω. Ας πάρουμε 20 λεπτά και να ξαναμιλήσουμε.','Δεν θέλω να τσακωνόμαστε. Είμαι με το μέρος μας.','Συγγνώμη για τον τόνο μου. Αυτό που ήθελα να πω είναι ότι με νοιάζει.','Δεν χρειάζεται να το λύσουμε τώρα. Θα γυρίσω στις …'];
+  render(`<button class="back" aria-label="Πίσω">←</button><div class="top" style="padding-top:calc(70px + env(safe-area-inset-top));text-align:center"><span class="kicker">Παύση 60″</span><h1>Πρώτα ηρεμία</h1></div>
+  <div class="card" style="text-align:center"><div class="breath" id="br"><b id="sec">60</b></div><p id="tip">Πάτα «Ξεκίνα» και ανάπνευσε με τον κύκλο: 4″ μέσα, 6″ έξω.</p><button class="btn" id="st">Ξεκίνα</button></div>
+  <div class="card avoid"><h3>Μην πεις τώρα</h3><p>«Πάντα…», «Ποτέ…», «Εσύ φταις», «Αν συνεχίσεις, φεύγω».</p></div>`+F.map(x=>quote('Μετά την παύση',x)).join('')+`<p class="mut">Αν υπάρχει βία, απειλή ή φόβος, μη μείνεις στην άσκηση: κάλεσε 112 ή τη γραμμή SOS 15900.</p>`);
+  app.querySelector('.back').onclick=()=>{clearInterval(tick);home()};bindCopy();
+  document.getElementById('st').onclick=e=>{
+    let n=60;const br=document.getElementById('br'),sec=document.getElementById('sec'),tip=document.getElementById('tip');
+    e.target.hidden=true;br.classList.add('go');tip.textContent=L[0];clearInterval(tick);
+    tick=setInterval(()=>{if(!sec.isConnected)return clearInterval(tick);sec.textContent=--n;if(n%15===0&&n)tip.textContent=L[(60-n)/15];
+      if(!n){clearInterval(tick);br.classList.remove('go');sec.textContent='✓';tip.textContent='Μπράβο. Τώρα διάλεξε μία φράση από κάτω.'}},1000);
+  };
+}
+const CQ=['Πόσο ήρεμες ήταν οι κουβέντες σας;','Πόσο κοντά νιώσατε;','Πόση τρυφερότητα υπήρξε;'];
+const week=()=>Math.min(3,Math.floor(Math.max(0,count()-1)/7));
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function checkin(w){
+  setNav('home');S.week=S.week||{};const a=[...(S.week[w]||[0,0,0])];
+  render(`<button class="back" aria-label="Πίσω">←</button>`+hero('w'+(w+1))+`<div class="lift"><span class="kicker">Εβδομάδα ${w+1}</span><h1 style="margin:6px 0 16px">Πώς πήγε η εβδομάδα;</h1>`+CQ.map((q,k)=>`<div class="card"><h3>${q}</h3><div class="scale">${[1,2,3,4,5].map(v=>`<button data-q="${k}" data-v="${v}" class="${a[k]===v?'on':''}">${v}</button>`).join('')}</div><p class="mut">1 = καθόλου · 5 = πολύ</p></div>`).join('')+`<button class="btn" id="sv">Δες την πρόοδό μου</button></div>`);
+  app.querySelector('.back').onclick=home;
+  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{a[+b.dataset.q]=+b.dataset.v;app.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle('on',x===b))});
+  document.getElementById('sv').onclick=()=>{if(a.includes(0))return document.getElementById('sv').textContent='Απάντησε και στις 3 ερωτήσεις';S.week[w]=a;save();summary(w)};
+}
+function summary(w){
+  setNav('home');const now=S.week[w],prev=Object.keys(S.week).map(Number).filter(k=>k<w).sort().pop(),old=prev===undefined?null:S.week[prev];
+  const d=old?avg(now)-avg(old):0;
+  const msg=!old?'Αυτή είναι η αφετηρία σου. Την επόμενη εβδομάδα θα δεις τη σύγκριση.':d>0.1?'Πας προς τα πάνω. Κράτα αυτό που δούλεψε.':d<-0.1?'Πιο δύσκολη εβδομάδα. Είναι φυσιολογικό: γύρνα στα μικρά βήματα, χωρίς πίεση.':'Σταθερά. Διάλεξε μία μικρή κίνηση από τα δώρα σου αυτή την εβδομάδα.';
+  render(`<div class="top"><span class="kicker">Εβδομάδα ${w+1}</span><h1>Ο απολογισμός σου</h1></div><div class="card">`+CQ.map((q,k)=>`<p><b>${q}</b></p><div class="meter"><i style="width:${now[k]*20}%"></i></div><p class="mut">${now[k]}/5${old?` · πριν ${old[k]}/5`:''}</p>`).join('')+`</div><div class="card solo"><p>${msg}</p></div><button class="btn" id="ok">Πίσω στο πλάνο</button><button class="btn ghost" id="ed">Άλλαξε τις απαντήσεις</button>`);
+  document.getElementById('ok').onclick=home;document.getElementById('ed').onclick=()=>checkin(w);
+}
+function calendar(time,google){
+  const [h,m]=time.split(':'),t=new Date(),p=n=>String(n).padStart(2,'0');t.setHours(+h,+m,0,0);if(t<new Date())t.setDate(t.getDate()+1);
+  const f=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`,start=f(t),end=f(new Date(+t+3e5));
+  const url=location.origin+location.pathname,title='Μαζί Ξανά · 5 λεπτά για σήμερα';
+  if(google)return window.open('https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:start+'/'+end,details:url,recur:'RRULE:FREQ=DAILY;COUNT=28'}),'_blank','noopener');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MaziXana//EL','BEGIN:VEVENT','UID:mazixana-'+Date.now(),'DTSTAMP:'+f(new Date()),'DTSTART:'+start,'DTEND:'+end,'RRULE:FREQ=DAILY;COUNT=28','SUMMARY:'+title,'DESCRIPTION:'+url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='mazi-xana.ics';document.body.appendChild(a);a.click();a.remove();
 }
 const G=[['b1','Δώρο 1','50 Ήρεμες Φράσεις',()=>say()],
  ['b2','Δώρο 2','Ξεκινώ Χωρίς Πίεση',()=>list('b2','Ξεκινώ Χωρίς Πίεση',D.solo,false)],
