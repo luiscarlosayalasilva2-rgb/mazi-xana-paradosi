@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fbf6ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Μαζί Ξανά">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Μαζί Ξανά · Το πλάνο σου</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--paper:#fffdf9;--ink:#33222e;--mut:#7d6a75;--plum:#5b2a47;--plum2:#3d1a30;--gold:#c8963f;--gold2:#ecd29a;--line:#eadfce;--terra:#b4604a;--serif:"Noto Serif",Georgia,serif;--sh:0 10px 30px rgba(74,34,56,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px calc(104px + env(safe-area-inset-bottom));animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--serif);line-height:1.22;margin:0;color:var(--plum2)}h1{font-size:28px;letter-spacing:-.4px}h2{font-size:22px}h3{font-size:17px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.full{margin:0 -18px}
+.hero{position:relative}.hero img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:auto 0 -2px;height:45%;background:linear-gradient(transparent,var(--bg))}
+.brand{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2;background:rgba(255,253,249,.9);backdrop-filter:blur(8px);padding:7px 16px;border-radius:99px;font:700 12px/1 var(--serif);letter-spacing:.2em;color:var(--plum);white-space:nowrap}
+.lift{position:relative;z-index:1;margin-top:-14px}
+.card{display:block;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px;margin:0 0 16px;box-shadow:var(--sh)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;padding:16px;border-radius:99px;font-weight:700;font-size:15.5px;text-decoration:none;margin-top:14px;box-shadow:0 10px 24px rgba(91,42,71,.28)}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--line);box-shadow:none}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:0 0 10px;font-weight:600;box-shadow:var(--sh)}
+.opt:after{content:"→";color:var(--gold);font-size:19px}
+.progress{display:flex;align-items:center;gap:16px}
+.ring{flex:none;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),#f0e6d6 0);display:grid;place-items:center}
+.ring i{width:60px;height:60px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:700 18px var(--serif);font-style:normal;color:var(--plum)}
+.today,.week{padding:0;overflow:hidden;text-align:left}.today img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}.today>div{padding:18px 20px 20px}
+.cov{position:relative}.cov img{width:100%;height:132px;object-fit:cover;display:block}
+.cov div{position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 10%,rgba(45,16,34,.82))}
+.cov h3{color:#fff;font-size:20px}.cov .kicker{color:var(--gold2)}
+.week>p{padding:12px 18px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;padding:12px 16px 18px}
+.d{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;color:var(--plum)}
+.d.done{background:var(--plum);border-color:var(--plum);color:#fff}.d.now{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(200,150,63,.18)}
+.back{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:rgba(255,253,249,.94);box-shadow:var(--sh);font-size:20px;color:var(--plum)}
+.player{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;border-radius:24px;padding:16px 18px;margin:0 0 16px;box-shadow:0 12px 28px rgba(91,42,71,.3)}
+.player[hidden]{display:none}
+.play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold2);color:var(--plum2);font-size:18px}
+.track{height:5px;background:rgba(255,255,255,.22);border-radius:9px;margin-top:8px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--gold2)}
+.step{display:flex;gap:14px;position:relative;padding-bottom:16px}.step:not(:last-child):before{content:"";position:absolute;left:15px;top:32px;bottom:2px;border-left:2px dotted var(--gold2)}
+.step b{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 14px var(--serif)}.step span{padding-top:4px}
+.quote{background:#f6ead6;border-radius:24px;padding:22px 20px 16px;margin:0 0 16px}
+.quote q{display:block;font:italic 500 20px/1.45 var(--serif);color:var(--plum2);margin:6px 0 14px}
+.copy{background:var(--paper);border-radius:99px;padding:9px 18px;font-weight:700;font-size:13px;color:var(--plum);box-shadow:var(--sh)}
+.avoid{border-left:4px solid var(--terra)}.solo{background:#f4ecf1;border-color:#e6d5df}
+.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.feel button{border:1.5px solid var(--line);border-radius:16px;padding:12px 4px;font-size:13px;font-weight:600}.feel button.on{border-color:var(--gold);background:#fbf0d9}
+textarea{width:100%;min-height:84px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;font:inherit;color:inherit}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6}
+nav div{max-width:452px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,253,249,.96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 12px 34px rgba(74,34,56,.18)}
+nav button{color:var(--mut);padding:7px 2px 6px;font-size:11.5px;font-weight:600;border-radius:99px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{background:#f3e6ee;color:var(--plum)}nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{padding-top:calc(28px + env(safe-area-inset-top));margin-bottom:18px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px}.bar i{height:5px;border-radius:9px;background:#eadfce}.bar i.on{background:var(--gold)}
+.lab{display:block;font-weight:600;margin:18px 0 8px}input{width:100%;font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;outline-color:var(--gold)}
+.step .in{all:unset;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav id="nav" hidden><div></div></nav>
+<script>
+const D={"weeks": [["Ηρεμία", "Κατεβάζουμε την ένταση, για να ξαναγίνει το σπίτι ασφαλές μέρος."], ["Ακούω και μιλάω", "Λες αυτό που χρειάζεσαι χωρίς να ακούγεται σαν κατηγορία."], ["Εγγύτητα", "Η ζεστασιά επιστρέφει με μικρές κινήσεις, χωρίς πίεση."], ["Ξανά ομάδα", "Κρατάτε ό,τι δούλεψε και το κάνετε δικό σας."]], "days": [["Η φωτογραφία της αρχής", "Να δεις καθαρά από πού ξεκινάς.", ["Γράψε 3 στιγμές της εβδομάδας που ένιωσες απόσταση.", "Δίπλα σε καθεμία γράψε τι έκανες εσύ, όχι τι έκανε ο άνθρωπός σου.", "Κύκλωσε μία δική σου αντίδραση που θέλεις να αλλάξεις."], "Σήμερα θέλω απλώς να είμαστε καλά μεταξύ μας.", "Μην ανακοινώσεις ότι «ξεκινάς πρόγραμμα» και μη ζητήσεις συζήτηση.", "Αυτή η άσκηση γίνεται εξ ολοκλήρου μόνος/η. Δεν χρειάζεται να τη δει κανείς.", "s08_memory"], ["Ένας χαιρετισμός που μετράει", "Να αλλάξει ο τόνος στις δύο στιγμές που επαναλαμβάνονται κάθε μέρα.", ["Στην πρώτη συνάντηση της ημέρας άφησε ό,τι κρατάς.", "Κοίταξε στα μάτια και χαιρέτα με το όνομα.", "Κάνε το ίδιο όταν ξαναβρεθείτε το βράδυ."], "Καλημέρα. Χαίρομαι που σε βλέπω.", "Μην προσθέσεις αμέσως λογαριασμούς, δουλειές ή παράπονα.", "Δεν χρειάζεται απάντηση. Ο στόχος είναι να το κάνεις εσύ.", "s15_daytoday"], ["Η Γέφυρα των 2 Προτάσεων", "Να πεις τι χρειάζεσαι σε 60 δευτερόλεπτα χωρίς παράπονο.", ["Πρόταση 1: τι νιώθεις («Νιώθω…»), χωρίς τη λέξη «εσύ».", "Πρόταση 2: ένα μικρό, συγκεκριμένο αίτημα με ώρα («Θα μπορούσαμε…;»).", "Σταμάτα εκεί. Άφησε 10 δευτερόλεπτα σιωπή."], "Μου λείπει να τα λέμε. Θα πιούμε έναν καφέ μαζί απόψε για δέκα λεπτά;", "Μη χρησιμοποιήσεις «ποτέ», «πάντα», «πάλι».", "Αν η απάντηση είναι «όχι», πες «εντάξει, ίσως άλλη φορά» και άφησέ το. Η ηρεμία σου είναι η γέφυρα.", "s19_talk"], ["Ένα «ευχαριστώ» με λεπτομέρεια", "Να ξαναδεί ο άνθρωπός σου ότι τον προσέχεις.", ["Παρατήρησε κάτι μικρό που έκανε σήμερα.", "Πες ευχαριστώ και ονόμασε ακριβώς τι ήταν.", "Πες τι σε διευκόλυνε σε αυτό."], "Ευχαριστώ που έκανες αυτό. Με ξαλάφρωσε.", "Μην το πεις ειρωνικά («επιτέλους το έκανες»).", "Γράψε το σε ένα σύντομο μήνυμα αν δεν βγαίνει να το πεις.", "s06_team"], ["Το κινητό στην άκρη", "Δέκα λεπτά πραγματικής παρουσίας.", ["Διάλεξε μια στιγμή που βρίσκεστε στον ίδιο χώρο.", "Βάλε το δικό σου κινητό σε άλλο δωμάτιο.", "Μείνε κοντά και ρώτησε ένα πράγμα για τη μέρα."], "Πες μου ένα καλό και ένα δύσκολο από σήμερα.", "Μη σχολιάσεις το κινητό του άλλου.", "Κάν' το ακόμα κι αν ο άλλος κοιτάζει την οθόνη. Η διαθεσιμότητα φαίνεται.", "s07_lonely"], ["Οι σπίθες της έντασης", "Να ξέρεις τι ανάβει τους καβγάδες πριν ανάψουν.", ["Γράψε τα 3 θέματα που ξαναγυρίζουν πιο συχνά.", "Για καθένα: ποια ώρα και σε ποια κατάσταση ξεκινά (κούραση, πείνα, βιασύνη).", "Αποφάσισε: κανένα από αυτά σε εκείνη την ώρα."], "Αυτό είναι σημαντικό. Θέλω να το πούμε όταν είμαστε ξεκούραστοι.", "Μην ανοίξεις δύσκολο θέμα στην πόρτα ή πριν τον ύπνο.", "Μόνο με το να αλλάξεις εσύ την ώρα, αλλάζει η έκβαση.", "s12_topics"], ["Απολογισμός εβδομάδας 1", "Να δεις τι άλλαξε, έστω και λίγο.", ["Γράψε μία στιγμή αυτή την εβδομάδα που ήταν πιο ήρεμη.", "Τι έκανες εσύ πριν από αυτή τη στιγμή;", "Διάλεξε μία κίνηση της εβδομάδας που θα κρατήσεις."], "Μου άρεσε το βράδυ που μιλήσαμε ήρεμα.", "Μην κάνεις «έλεγχο προόδου» στον άνθρωπό σου.", "Μια ήρεμη εβδομάδα από τη δική σου πλευρά είναι ήδη αποτέλεσμα.", "s23_goals"], ["Ακούω χωρίς να διορθώνω", "Να νιώσει ότι μπορεί να μιλήσει χωρίς άμυνα.", ["Κάνε μία ανοιχτή ερώτηση.", "Άκου 3 λεπτά χωρίς συμβουλή και χωρίς διακοπή.", "Επανάλαβε με δικά σου λόγια αυτό που άκουσες."], "Αν καταλαβαίνω καλά, σε κούρασε ότι… Σωστά;", "Μην πεις «ναι, αλλά».", "Δουλεύει σε κάθε κουβέντα, ακόμα και για κάτι ασήμαντο.", "s19_talk"], ["Επικυρώνω πριν απαντήσω", "Να χαμηλώνει η ένταση πριν πεις τη γνώμη σου.", ["Σε κάθε διαφωνία σήμερα, βρες πρώτα κάτι λογικό σε αυτό που λέει.", "Πες το φωναχτά.", "Μετά πες τη δική σου πλευρά σε μία πρόταση."], "Έχει λογική αυτό που λες. Από τη δική μου πλευρά…", "Μη συμφωνείς ψεύτικα. Βρες το κομμάτι που όντως στέκει.", "Δεν χρειάζεται να το ξέρει ο άλλος για να λειτουργήσει.", "s13_reaction"], ["Το αίτημα αντί για το παράπονο", "Να γίνει κάθε «δεν κάνεις ποτέ» ένα «θα ήθελα».", ["Γράψε ένα παράπονο που έχεις.", "Μετέτρεψέ το σε αίτημα που μπορεί να γίνει μέσα σε μία μέρα.", "Πες το σε ήρεμη στιγμή."], "Θα με βοηθούσε πολύ αν αναλάμβανες αυτό αύριο.", "Μη ζητήσεις πέντε πράγματα μαζί.", "Αν δεν γίνει, μην τιμωρήσεις με σιωπή. Ξαναζήτα άλλη μέρα, μία φορά.", "s06_team"], ["Το Παύση-Σήμα των 60″", "Να σταματά ο καβγάς πριν ειπωθούν λόγια που παγώνουν.", ["Διάλεξε από τώρα τη φράση-παύση σου.", "Μόλις ανέβει η φωνή, πες τη και πάρε 60 δευτερόλεπτα με αργές εκπνοές.", "Γύρισε και πες πότε θα συνεχίσετε. Τήρησέ το."], "Θέλω να το λύσουμε, όχι να σε πληγώσω. Δώσε μου ένα λεπτό.", "Μη φύγεις χτυπώντας την πόρτα και χωρίς να πεις ότι θα γυρίσεις.", "Είναι δική σου παύση. Δεν ζητάς από τον άλλο να κάνει τίποτα.", "s11_tension"], ["Η διόρθωση μετά τον καβγά", "Να κλείνει η πληγή την ίδια μέρα.", ["Διάλεξε μια πρόσφατη ένταση.", "Πάρε ευθύνη για ένα δικό σου συγκεκριμένο κομμάτι.", "Πες τι θα κάνεις αλλιώς την επόμενη φορά."], "Συγγνώμη που ύψωσα τη φωνή. Την επόμενη φορά θα ζητήσω ένα λεπτό.", "Μη συνεχίσεις με «αλλά κι εσύ…».", "Η συγγνώμη σου δεν εξαρτάται από τη δική του.", "s14_silence"], ["Ερωτήσεις περιέργειας", "Να ξαναγνωρίσεις τον άνθρωπο που έχεις δίπλα σου.", ["Διάλεξε μία: «Τι σε απασχολεί τώρα που δεν το ξέρω;» ή «Τι θα ήθελες να κάνεις φέτος;».", "Άκου και κάνε μία δεύτερη ερώτηση πάνω στην απάντηση.", "Θυμήσου το και ρώτησε γι' αυτό σε 3 μέρες."], "Τι σε απασχολεί τελευταία που δεν έχουμε πει;", "Μην το κάνεις ανάκριση. Δύο ερωτήσεις αρκούν.", "Ακόμα και μια μονολεκτική απάντηση είναι άνοιγμα. Μην την πιέσεις.", "s10_bridges"], ["Απολογισμός εβδομάδας 2", "Να κρατήσεις τον τρόπο που σε άκουσε καλύτερα.", ["Ποια φράση πέρασε χωρίς άμυνα;", "Ποια φράση άναψε ένταση;", "Γράψε τη νέα εκδοχή της δεύτερης."], "Νομίζω ότι μιλήσαμε καλύτερα αυτή την εβδομάδα.", "Μην περιμένεις να αλλάξουν όλα σε 14 μέρες.", "Σύγκρινε τις δικές σου αντιδράσεις με την ημέρα 1.", "s23_goals"], ["Η ανάμνηση που ζεσταίνει", "Να θυμηθείτε γιατί διαλέξατε ο ένας τον άλλο.", ["Διάλεξε μία καλή στιγμή σας.", "Πες τη με μία λεπτομέρεια (μέρος, μυρωδιά, τραγούδι).", "Μην ζητήσεις σύγκριση με το σήμερα."], "Θυμήθηκα τότε που πήγαμε εκεί. Γελάω ακόμα.", "Μην προσθέσεις «τότε ήσουν αλλιώς».", "Μπορείς να στείλεις και μια παλιά φωτογραφία, χωρίς σχόλιο.", "s08_memory"], ["Έξι δευτερόλεπτα", "Να ξαναμπεί η σωματική παρουσία με σεβασμό.", ["Διάλεξε μια φυσική στιγμή (αποχαιρετισμός, επιστροφή).", "Άνοιξε τα χέρια για αγκαλιά, χωρίς να την επιβάλεις.", "Αν γίνει δεκτή, μείνε 6 δευτερόλεπτα."], "Μια αγκαλιά πριν φύγεις;", "Αν πει όχι ή τραβηχτεί, μην το σχολιάσεις και μη θυμώσεις.", "Αν η απόσταση είναι μεγάλη, ξεκίνα με ένα ζεστό ποτό που φέρνεις στο χέρι.", "s18_touch"], ["Μια μικρή φροντίδα", "Να δείξεις με πράξη ότι σκέφτεσαι τον άλλο.", ["Σκέψου τι τον κουράζει αυτές τις μέρες.", "Πάρε ένα μικρό κομμάτι πάνω σου.", "Κάν' το χωρίς να το διαφημίσεις."], "Το τακτοποίησα εγώ, ξεκουράσου.", "Μην το χρησιμοποιήσεις αργότερα ως επιχείρημα.", "Η φροντίδα χωρίς αντάλλαγμα χτίζει εμπιστοσύνη.", "s17_reassure"], ["Περπάτημα δίπλα δίπλα", "Να μιλήσετε χωρίς την ένταση του πρόσωπο με πρόσωπο.", ["Πρότεινε 10 λεπτά περπάτημα.", "Κανένα βαρύ θέμα.", "Κλείσε λέγοντας ένα πράγμα που σου άρεσε."], "Πάμε μια μικρή βόλτα; Μόνο για αέρα.", "Μη μετατρέψεις τη βόλτα σε «πρέπει να μιλήσουμε».", "Αν δεν έρθει, πήγαινε μόνος/η και γύρνα με καλή διάθεση.", "s16_close"], ["Επαφή Χωρίς Πίεση", "Να επιστρέψει η ζεστασιά και το άγγιγμα φυσικά.", ["Ένα ελαφρύ άγγιγμα 30 δευτερολέπτων: ώμος, χέρι ή πλάτη.", "Χωρίς να ζητάς συνέχεια.", "Συνέχισε αμέσως αυτό που έκανες."], "Είμαι εδώ.", "Μην το χρησιμοποιήσεις για να ζητήσεις κάτι άλλο. Αν δεν το θέλει, σεβάσου το αμέσως.", "Όταν δεν υπάρχει άνεση, αρκεί να καθίσεις λίγο πιο κοντά.", "s18_touch"], ["Το τελετουργικό των 5 λεπτών", "Να αποκτήσετε μια σταθερή δική σας στιγμή.", ["Διάλεξε ώρα που βγαίνει σχεδόν κάθε μέρα.", "Πρότεινε κάτι απλό: καφές, μπαλκόνι, λίγη μουσική.", "Βάλε υπενθύμιση στο κινητό σου."], "Να κρατήσουμε πέντε λεπτά κάθε βράδυ δικά μας;", "Μην το κάνεις υποχρέωση με παρατηρήσεις όταν χαθεί.", "Κράτα εσύ τη στιγμή: ετοίμασε το ποτό και κάθισε. Η πρόσκληση μένει ανοιχτή.", "s20_bond"], ["Απολογισμός εβδομάδας 3", "Να δεις πού ζέστανε η σχέση.", ["Ποια κίνηση έγινε δεκτή πιο εύκολα;", "Ποια ήθελε περισσότερο χρόνο;", "Κράτα την πρώτη για κάθε μέρα της επόμενης εβδομάδας."], "Μου αρέσει όταν είμαστε έτσι.", "Μην ζητήσεις επιβεβαίωση «με αγαπάς ακόμα;».", "Κάθε μικρή αποδοχή μετράει.", "s23_goals"], ["Ο ίδιος στόχος", "Να νιώσετε ότι τραβάτε προς την ίδια πλευρά.", ["Ρώτησε: «Τι θα έκανε το σπίτι μας πιο ήρεμο αυτόν τον μήνα;».", "Πες και τη δική σου απάντηση.", "Διαλέξτε μόνο ένα."], "Ας διαλέξουμε ένα πράγμα που θα κάνει τον μήνα πιο εύκολο.", "Μη διαλέξεις κάτι που αφορά μόνο τα λάθη του άλλου.", "Διάλεξε έναν στόχο για το σπίτι που μπορείς να ξεκινήσεις εσύ.", "s06_team"], ["Οι δουλειές χωρίς μέτρημα", "Να βγει το «ποιος κάνει περισσότερα» από τη μέση.", ["Γράψτε τις 5 δουλειές που φέρνουν τριβή.", "Ο καθένας διαλέγει όσες αντέχει.", "Δοκιμάστε το για μία εβδομάδα."], "Ποια σε κουράζει πιο πολύ; Να την πάρω εγώ αυτή την εβδομάδα.", "Μην κρατάς σκορ.", "Πάρε μία από τη λίστα και πες το απλά.", "s04_family"], ["Η δύσκολη κουβέντα, σωστά", "Να συζητηθεί ένα θέμα χωρίς να καταλήξει σε καβγά.", ["Ζήτησε ώρα από πριν και όριο 15 λεπτών.", "Ξεκίνα με τη Γέφυρα των 2 Προτάσεων (ημέρα 3).", "Αν ανέβει η ένταση, Παύση-Σήμα (ημέρα 11)."], "Έχουμε 15 λεπτά. Θέλω πρώτα να ακούσω πώς το βλέπεις.", "Μη βάλεις δεύτερο θέμα μέσα.", "Αν δεν θέλει ακόμα, μην επιμείνεις. Πες ότι είσαι διαθέσιμος/η όποτε θελήσει.", "s19_talk"], ["Κάτι καινούργιο μαζί", "Να ξαναμπεί η έκπληξη στην καθημερινότητα.", ["Διάλεξε κάτι μικρό που δεν έχετε κάνει: συνταγή, διαδρομή, παιχνίδι.", "Πρότεινέ το για αυτή την εβδομάδα.", "Κράτα το ελαφρύ, ακόμα κι αν βγει στραβό."], "Δοκιμάζουμε κάτι που δεν έχουμε ξανακάνει;", "Μην το οργανώσεις σαν εξέταση.", "Ετοίμασε το και κάλεσε χωρίς προσδοκία.", "s10_bridges"], ["Το γράμμα των 5 γραμμών", "Να πεις όσα δύσκολα βγαίνουν προφορικά.", ["Γράψε: κάτι που θαυμάζω, κάτι που μου έλειψε, κάτι που αλλάζω εγώ.", "Πρόσθεσε μια καλή ανάμνηση και μια ευχή.", "Δώσ' το χωρίς να περιμένεις απάντηση αμέσως."], "Σου έγραψα λίγα λόγια. Διάβασέ τα όποτε θέλεις.", "Μη γράψεις παράπονα, ούτε κρυμμένα.", "Αν δεν είναι η ώρα, κράτησέ το για αργότερα. Το γράψιμο βοηθά κι εσένα.", "s20_bond"], ["Οι δικοί μας κανόνες", "Να μείνουν 3 συμφωνίες που σας προστατεύουν.", ["Προτείνετε από έναν κανόνα ο καθένας (π.χ. όχι καβγάς πριν τον ύπνο).", "Προσθέστε έναν κοινό.", "Γράψτε τους κάπου που τους βλέπετε."], "Ποιον έναν κανόνα θα ήθελες να έχουμε;", "Μη γράψεις κανόνες που στοχεύουν μόνο τον άλλο.", "Γράψε 3 κανόνες για τη δική σου συμπεριφορά.", "s06_team"], ["Η αρχή του επόμενου μήνα", "Να μη γυρίσετε στον αυτόματο πιλότο.", ["Ξαναγράψε τις 3 στιγμές της ημέρας 1. Τι άλλαξε;", "Διάλεξε 2 κινήσεις που μένουν για πάντα.", "Κλείσε μια ημερομηνία σε έναν μήνα για να το ξαναδείτε."], "Χαίρομαι που είμαστε εδώ. Θέλω να το συνεχίσουμε.", "Μη θεωρήσεις ότι «τελειώσαμε».", "Ό,τι έχτισες στον δικό σου τρόπο μένει δικό σου, όποια κι αν είναι η πορεία.", "stoxos"]], "phrases": [["Όταν ανεβαίνει η φωνή", "🔥", ["Θέλω να το λύσουμε, όχι να σε πληγώσω.", "Δώσε μου ένα λεπτό να ηρεμήσω και γυρίζω.", "Ας το πάρουμε πιο αργά.", "Σε ακούω. Πες το μου ξανά.", "Δεν είμαστε αντίπαλοι.", "Νομίζω ότι και οι δύο είμαστε κουρασμένοι.", "Μπορούμε να συνεχίσουμε σε μισή ώρα;", "Αυτό που είπα βγήκε πιο σκληρό απ' όσο ήθελα.", "Τι χρειάζεσαι από μένα αυτή τη στιγμή;"]], ["Όταν υπάρχει σιωπή και ψυχρότητα", "🌫️", ["Δεν χρειάζεται να μιλήσουμε τώρα. Είμαι εδώ.", "Μου λείπει να γελάμε.", "Σε σκεφτόμουν σήμερα.", "Θέλεις έναν καφέ;", "Όποτε θελήσεις να πεις κάτι, θα ακούσω χωρίς να διακόψω.", "Δεν θέλω να σε πιέσω. Θέλω να ξέρεις ότι νοιάζομαι.", "Πώς ήταν η μέρα σου, στ' αλήθεια;", "Να δούμε κάτι μαζί απόψε;"]], ["Για λεφτά και υποχρεώσεις", "🧾", ["Ας το δούμε σαν ομάδα: τι προέχει αυτόν τον μήνα;", "Με αγχώνει αυτό το θέμα. Μπορούμε να το κοιτάξουμε μαζί το Σάββατο;", "Θα με βοηθούσε αν αναλάμβανες αυτό.", "Ξέρω ότι κι εσένα σε βαραίνει.", "Ας βάλουμε τους αριθμούς κάτω χωρίς να ψάξουμε ποιος φταίει.", "Ποια δουλειά να πάρω εγώ;", "Ευχαριστώ για όσα σηκώνεις.", "Ας συμφωνήσουμε ένα μικρό βήμα, όχι όλα μαζί."]], ["Για να ζητήσεις συγγνώμη", "🤍", ["Συγγνώμη. Έκανα λάθος σε αυτό.", "Καταλαβαίνω γιατί σε πλήγωσε.", "Δεν θα το δικαιολογήσω.", "Την επόμενη φορά θα κάνω αυτό αντί για εκείνο.", "Τι θα σε βοηθούσε τώρα;", "Πάρε όσο χρόνο χρειάζεσαι.", "Λυπάμαι που ένιωσες μόνος/η σου.", "Θέλω να ξαναχτίσω την εμπιστοσύνη με πράξεις."]], ["Για να πεις τι χρειάζεσαι", "🗣️", ["Νιώθω μακριά σου τελευταία και θέλω να το αλλάξουμε.", "Χρειάζομαι δέκα λεπτά μαζί σου χωρίς οθόνες.", "Θα μου άρεσε μια αγκαλιά.", "Όταν μου λες πώς ήταν η μέρα σου, νιώθω κοντά σου.", "Δεν σε κατηγορώ. Σου λέω τι μου λείπει.", "Θα μπορούσαμε να το δοκιμάσουμε για μία εβδομάδα;", "Με χαροποιεί όταν ρωτάς για μένα.", "Θέλω να ξέρω κι εγώ τι χρειάζεσαι εσύ."]], ["Για να ανοίξεις ζεστά τη μέρα", "☀️", ["Καλημέρα. Χαίρομαι που σε βλέπω.", "Καλή δύναμη σήμερα, θα σε σκέφτομαι.", "Τι ώρα γυρίζεις; Θα σε περιμένω.", "Σου πάει αυτό που φοράς.", "Ευχαριστώ για χθες.", "Έχω όρεξη να σου πω κάτι ωραίο απόψε.", "Να προσέχεις.", "Καληνύχτα. Είμαι καλά που είμαστε εδώ.", "Αύριο ο καφές από μένα."]]], "solo": [["Γιατί αρκεί να ξεκινήσει ένας", "Μια σχέση λειτουργεί σαν χορός: όταν αλλάζει το βήμα του ενός, ο άλλος δεν μπορεί να χορέψει ακριβώς όπως πριν. Δεν ελέγχεις την απάντησή του. Ελέγχεις το δικό σου βήμα, και από εκεί ξεκινάμε."], ["Τι δεν λες", "Μην πεις «κάνω ένα πρόγραμμα για να σωθούμε», «πρέπει να αλλάξουμε» ή «διάβασα ότι εσύ…». Όλα αυτά ακούγονται σαν εξέταση. Άσε τις πράξεις να μιλήσουν για δύο εβδομάδες."], ["Οι 3 πρώτες μέρες", "1) Ζεστός χαιρετισμός, τίποτα άλλο. 2) Ένα συγκεκριμένο «ευχαριστώ». 3) Δέκα λεπτά παρουσίας χωρίς κινητό και χωρίς αίτημα. Αν κάτι μείνει αναπάντητο, δεν το σχολιάζεις."], ["Όταν δεν παραδέχεται το πρόβλημα", "Μην προσπαθήσεις να το αποδείξεις. Αντί για «έχουμε πρόβλημα», πες «θα μου άρεσε να περνάμε λίγο πιο όμορφα τα βράδια». Μια πρόσκληση δεν χρειάζεται να συμφωνήσει κανείς σε διάγνωση."], ["Αν σου ζητήσει χώρο", "Σεβάσου τον. Λιγότερα μηνύματα, καμία ανάκριση, κανένας έλεγχος. Κράτα ευγένεια και συνέπεια, και φρόντισε τον δικό σου ύπνο, φαγητό και φίλους. Ο χώρος που δίνεται ειλικρινά μετράει."], ["Όταν κουράζεσαι", "Είναι φυσικό να θες να πεις «εγώ μόνο προσπαθώ». Γράψε το στο χαρτί, όχι στον άνθρωπό σου. Δες τον απολογισμό σου και κράτα μόνο μία κίνηση την ημέρα, τη μικρότερη."], ["Το πρώτο σημάδι", "Μπορεί να είναι μια ερώτηση, ένα μισό χαμόγελο ή ότι κάθισε λίγο περισσότερο. Μην το γιορτάσεις δυνατά και μη ζητήσεις αμέσως περισσότερα. Απλώς συνέχισε."]], "gestures": [["Το ποτό στο χέρι", "Φτιάξε τον καφέ ή το τσάι όπως το πίνει και φέρ' το χωρίς λόγια."], ["Το σημείωμα", "Τρεις λέξεις σε χαρτάκι δίπλα στα κλειδιά: «καλή σου μέρα»."], ["Το βλέμμα", "Όταν σου μιλά, σήκωσε τα μάτια και μείνε μέχρι να τελειώσει."], ["Το όνομα", "Φώναξέ τον με το χαϊδευτικό που έχετε καιρό να πείτε."], ["Η πόρτα", "Σήκω να τον υποδεχτείς όταν μπαίνει."], ["Ο ώμος", "Ακούμπησε απαλά τον ώμο περνώντας από δίπλα."], ["Το αγαπημένο", "Φέρε κάτι μικρό που του αρέσει από τον δρόμο."], ["Η ερώτηση", "Ρώτησε για εκείνο το ραντεβού ή τη δουλειά που ανέφερε."], ["Το τραγούδι", "Βάλε ένα τραγούδι από τον καιρό που γνωριστήκατε."], ["Η κουβέρτα", "Σκέπασέ τον ή φέρε κουβέρτα στον καναπέ."], ["Ο καναπές", "Κάθισε στην ίδια πλευρά αντί απέναντι."], ["Το μήνυμα χωρίς αίτημα", "Στείλε κάτι που σε έκανε να τον σκεφτείς, χωρίς «θα φέρεις γάλα;»."], ["Το μαγείρεμα", "Φτιάξε το πιάτο που του θυμίζει κάτι όμορφο."], ["Τα χέρια", "Πιάσε το χέρι για λίγο στον δρόμο, αν το δέχεται."], ["Ο έπαινος μπροστά σε άλλους", "Πες μια καλή κουβέντα για εκείνον μπροστά σε φίλους."], ["Η ξεκούραση", "Πάρε μια υποχρέωση του για να κοιμηθεί μισή ώρα παραπάνω."], ["Η φωτογραφία", "Δείξε μια παλιά σας φωτογραφία και χαμογέλα."], ["Η πλάτη", "Πρόσφερε ένα σύντομο μασάζ στους ώμους, μόνο αν θέλει."], ["Η αναμονή", "Περίμενε να φάτε μαζί, έστω και αργά."], ["Η καληνύχτα", "Πες καληνύχτα κοιτάζοντας, όχι από το άλλο δωμάτιο."], ["Το «σε διαλέγω»", "Πες: «Αν ξαναδιάλεγα, πάλι μαζί σου θα καθόμουν να πιω καφέ»."]], "audios": 18},KEY='mazi28';
+let S={prof:null,done:{},feel:{},note:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=i=>String(i+1).padStart(2,'0');
+const count=()=>Object.keys(S.done).length;
+const today=()=>{for(let i=0;i<28;i++)if(!S.done[i])return i;return 27};
+const hero=img=>`<div class="full hero"><div class="brand">♥ ΜΑΖΙ ΞΑΝΑ</div><img src="img/${img}.jpg" alt=""></div>`;
+const cover=(img,kick,title)=>`<div class="cov"><img src="img/${img}.jpg" alt="" loading="lazy"><div><span class="kicker">${kick}</span><h3>${title}</h3></div></div>`;
+let audio=null;
+function render(html){if(audio){audio.pause();audio=null}app.innerHTML=html;app.style.animation='none';app.offsetHeight;app.style.animation='';scrollTo(0,0)}
+
+const Q=[
+ ['live','Ζείτε μαζί αυτή την περίοδο;',[['yes','Ναι, στο ίδιο σπίτι'],['no','Όχι, ζούμε χωριστά']]],
+ ['who','Ποιος θα κάνει το πλάνο;',[['solo','Ξεκινώ μόνος/η'],['duo','Θα το κάνουμε μαζί']]],
+ ['pain','Τι πονάει περισσότερο τώρα;',[['fight','Οι καβγάδες'],['silence','Η σιωπή και η απόσταση'],['touch','Λείπει η τρυφερότητα']]]
+];
+const PAIN={fight:['στους καβγάδες','τους καβγάδες',5,10],silence:['στη σιωπή','τη σιωπή',1,12],touch:['στην τρυφερότητα','την τρυφερότητα',17,19]};
+const bar=n=>`<div class="bar">${[0,1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div>`;
+function welcome(){
+  nav.hidden=true;
+  render(hero('hero')+`<div class="lift">${bar(0)}<h1>Καλώς ήρθες στο Μαζί Ξανά</h1><p class="mut">Σε 1 λεπτό φτιάχνουμε το δικό σου πλάνο 28 ημερών.</p><label class="lab" for="nm">Πώς σε λένε; <span class="mut">(προαιρετικό)</span></label><input id="nm" autocomplete="given-name" maxlength="24" placeholder="Το όνομά σου"><button class="btn" id="go">Πάμε →</button></div>`);
+  document.getElementById('go').onclick=()=>onboard(0,{name:document.getElementById('nm').value.trim()});
+}
+function onboard(i,tmp){
+  nav.hidden=true;const q=Q[i];
+  render(hero(['w1','w2','w3'][i])+`<div class="lift">${bar(i+1)}<span class="kicker">Ερώτηση ${i+1} από 3</span><h1 style="margin:6px 0 18px">${q[1]}</h1>`+q[2].map(o=>`<button class="opt" data-v="${o[0]}">${o[1]}</button>`).join('')+'</div>');
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{tmp[q[0]]=b.dataset.v;if(i<2)onboard(i+1,tmp);else{S.prof=tmp;save();ready()}});
+}
+function ready(){
+  nav.hidden=true;const p=PAIN[S.prof.pain];
+  render(hero('w4')+`<div class="lift"><span class="kicker">${S.prof.name?esc(S.prof.name)+' · ':''}Έτοιμο ✓</span><h1 style="margin:6px 0 16px">Το προσωπικό σου πλάνο</h1>
+  <div class="card"><div class="step"><b>1</b><span>Έμφαση <b class="in">${p[0]}</b>: δώσε προσοχή στις ημέρες ${p[2]+1} και ${p[3]+1}.</span></div>${profileTips().map((t,k)=>`<div class="step"><b>${k+2}</b><span>${t}</span></div>`).join('')}</div>
+  <button class="btn" id="go">Ξεκινάμε την Ημέρα 1 →</button><button class="btn ghost" id="all">Δες όλο το πλάνο</button></div>`);
+  document.getElementById('go').onclick=()=>day(0);
+  document.getElementById('all').onclick=home;
+}
+function profileTips(){
+  const p=S.prof,t=[];
+  if(p.live==='no')t.push('Ζείτε χωριστά: όπου η άσκηση λέει «το βράδυ στο σπίτι», κάν’ την με ένα σύντομο, ήρεμο μήνυμα ή στην επόμενη συνάντηση.');
+  if(p.who==='solo')t.push('Ξεκινάς μόνος/η: διάβαζε κάθε μέρα το πλαίσιο «Αν ξεκινάς μόνος/η».');
+  else t.push('Θα το κάνετε μαζί: διαβάστε την κάρτα της ημέρας οι δύο και διαλέξτε ποιος ξεκινά.');
+  return t;
+}
+const ICON={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',say:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z"/>',gifts:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-7-3-5 0M12 7c2-4 7-3 5 0"/>'};
+function setNav(tab){
+  nav.hidden=false;
+  nav.innerHTML='<div>'+[['home','Το πλάνο'],['say','Τι να πω;'],['gifts','Τα δώρα μου']].map(x=>`<button data-t="${x[0]}" class="${x[0]===tab?'on':''}"><svg viewBox="0 0 24 24">${ICON[x[0]]}</svg>${x[1]}</button>`).join('')+'</div>';
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>({home,say,gifts})[b.dataset.t]());
+}
+function home(){
+  if(!S.prof)return welcome();
+  setNav('home');const t=today(),n=count(),p=PAIN[S.prof.pain],d=D.days[t];
+  render(hero('hero')+`<div class="lift">
+  <div class="card progress"><div class="ring" style="--p:${n/28*100}"><i>${n}</i></div><div><h2>${S.prof.name?esc(S.prof.name):'Το προσωπικό σου πλάνο'}</h2><div class="mut">${n} από 28 ημέρες · με έμφαση ${p[0]}</div></div></div>
+  <div class="card today"><img src="img/d${pad(t)}.jpg" alt=""><div><span class="kicker">${n===28?'Ολοκλήρωσες το πλάνο':'Σήμερα · Ημέρα '+(t+1)+' · 5 λεπτά'}</span><h2 style="margin-top:6px">${esc(d[0])}</h2><p class="mut">${esc(d[1])}</p><button class="btn" id="go">Ξεκίνα τη σημερινή ημέρα →</button></div></div>
+  <div class="card">${profileTips().map(x=>`<p class="mut">${x}</p>`).join('')}<button class="btn ghost" id="sos">Για ${p[1]}: ημέρες ${p[2]+1} και ${p[3]+1}</button></div>
+  <div class="card solo"><span class="kicker">Η μέθοδος</span><h3 style="margin:6px 0">«Μικρές Γέφυρες 5'»</h3><p class="mut">Η <b>Σιωπηλή Απομάκρυνση</b> είναι όταν η καθημερινότητα κάνει τις κουβέντες μόνο πρακτικά θέματα και δύο άνθρωποι που νοιάζονται καταλήγουν σαν συγκάτοικοι. Δεν λύνεται με μία μεγάλη συζήτηση, αλλά με μία μικρή γέφυρα 5 λεπτών την ημέρα.</p></div>
+  ${D.weeks.map((w,k)=>`<div class="card week">${cover('w'+(k+1),'Εβδομάδα '+(k+1),w[0])}<p class="mut">${w[1]}</p><div class="days">${[0,1,2,3,4,5,6].map(j=>{const i=k*7+j;return `<button class="d ${S.done[i]?'done':i===t?'now':''}" data-d="${i}">${i+1}</button>`}).join('')}</div></div>`).join('')}
+  <div class="card"><h3>Βάλ’ το στην αρχική οθόνη</h3><p class="mut"><b>iPhone (Safari):</b> κουμπί κοινοποίησης → «Προσθήκη στην οθόνη Αφετηρίας».<br><b>Android (Chrome):</b> μενού ⋮ → «Προσθήκη στην αρχική οθόνη».</p><a class="btn ghost" href="mazi-xana-28.pdf" download>Κατέβασε όλο το πλάνο σε PDF</a></div></div>`);
+  document.getElementById('go').onclick=()=>day(t);
+  document.getElementById('sos').onclick=()=>day(p[2]);
+  app.querySelectorAll('.d').forEach(b=>b.onclick=()=>day(+b.dataset.d));
+}
+const copyBtn=p=>`<button class="copy" data-c="${esc(p)}">Αντιγραφή</button>`;
+const quote=(kick,p)=>`<div class="quote">${kick?`<span class="kicker">${kick}</span>`:''}<q>${esc(p)}</q>${copyBtn(p)}</div>`;
+function bindCopy(){
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+    if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent='Αντιγράφηκε ✓';setTimeout(()=>b.textContent='Αντιγραφή',1400)},()=>{});
+  });
+}
+function player(i){
+  const box=document.querySelector('.player'),btn=box.querySelector('.play'),bar=box.querySelector('.track i');
+  btn.onclick=()=>{
+    if(!audio){audio=new Audio(`audio/d${pad(i)}.mp3`);audio.ontimeupdate=()=>bar.style.width=(audio.currentTime/audio.duration*100||0)+'%';audio.onended=()=>btn.textContent='▶'}
+    if(audio.paused){audio.play();btn.textContent='❚❚'}else{audio.pause();btn.textContent='▶'}
+  };
+}
+function day(i){
+  if(!S.prof)return welcome();
+  setNav('home');const d=D.days[i],f=S.feel[i];
+  render(`<button class="back" aria-label="Πίσω">←</button>`+hero('d'+pad(i))+`<div class="lift">
+  <span class="kicker">Εβδομάδα ${Math.floor(i/7)+1} · Ημέρα ${i+1} από 28</span><h1 style="margin:6px 0">${esc(d[0])}</h1><p class="mut" style="margin-bottom:18px">${esc(d[1])}</p>
+  <div class="player" ${i<D.audios?'':'hidden'}><button class="play">▶</button><div style="flex:1"><b>Άκου την ημέρα</b><div class="track"><i></i></div></div></div>
+  <div class="card"><h3 style="margin-bottom:14px">Τι κάνεις σήμερα</h3>${d[2].map((s,k)=>`<div class="step"><b>${k+1}</b><span>${esc(s)}</span></div>`).join('')}</div>
+  ${quote('Τι λες',d[3])}
+  <div class="card avoid"><h3>Τι αποφεύγεις</h3><p>${esc(d[4])}</p></div>
+  <div class="card solo"><h3>Αν ξεκινάς μόνος/η</h3><p>${esc(d[5])}</p></div>
+  <div class="card"><h3>Πώς πήγε;</h3><div class="feel">${['🙂 Καλά','😐 Ουδέτερα','😕 Δύσκολα'].map((x,k)=>`<button data-f="${k}" class="${f===k?'on':''}">${x}</button>`).join('')}</div>
+  <p class="mut">Σημείωση μόνο για σένα (μένει σε αυτή τη συσκευή):</p><textarea id="note">${esc(S.note[i]||'')}</textarea></div>
+  <button class="btn" id="done">${S.done[i]?'✓ Ολοκληρώθηκε (πάτησε για αναίρεση)':'Το έκανα ✓'}</button></div>`);
+  app.querySelector('.back').onclick=home;
+  document.getElementById('note').oninput=e=>{S.note[i]=e.target.value;save()};
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.feel[i]=+b.dataset.f;save();app.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b))});
+  document.getElementById('done').onclick=()=>{if(S.done[i])delete S.done[i];else S.done[i]=1;save();home()};
+  player(i);bindCopy();
+}
+const SIT=['d11','d12','d24','d18','d03','d02'];
+function say(){
+  setNav('say');
+  render(`<div class="top"><span class="kicker">50 Ήρεμες Φράσεις</span><h1>Τι να πω τώρα;</h1><p class="mut">Διάλεξε τι συμβαίνει και αντίγραψε τη φράση.</p></div>`+D.phrases.map((g,k)=>`<button class="card week" data-g="${k}">${cover(SIT[k],g[2].length+' φράσεις',g[0])}</button>`).join(''));
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const k=+b.dataset.g,g=D.phrases[k];
+    render(`<button class="back" aria-label="Πίσω">←</button>`+hero(SIT[k])+`<div class="lift"><h1 style="margin-bottom:16px">${g[0]}</h1>`+g[2].map(p=>quote('',p)).join('')+'</div>');
+    app.querySelector('.back').onclick=say;bindCopy()});
+}
+const G=[['b1','Δώρο 1','50 Ήρεμες Φράσεις',()=>say()],
+ ['b2','Δώρο 2','Ξεκινώ Χωρίς Πίεση',()=>list('b2','Ξεκινώ Χωρίς Πίεση',D.solo,false)],
+ ['b3','Δώρο 3','21 Μικρές Κινήσεις',()=>list('b3','21 Μικρές Κινήσεις',D.gestures,true)]];
+function gifts(){
+  setNav('gifts');
+  render(`<div class="top"><span class="kicker">Δωρεάν με το πλάνο σου</span><h1>Τα 3 δώρα σου</h1></div>`+G.map((g,k)=>`<button class="card week" data-k="${k}">${cover(g[0],g[1],g[2])}</button>`).join('')+'<a class="btn ghost" href="mazi-xana-28.pdf" download>Κατέβασε όλα σε PDF</a>');
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>G[+b.dataset.k][3]());
+}
+function list(img,title,items,num){
+  setNav('gifts');
+  render(`<button class="back" aria-label="Πίσω">←</button>`+hero(img)+`<div class="lift"><h1 style="margin-bottom:16px">${title}</h1>`+items.map((x,k)=>`<div class="card">${num?`<span class="kicker">${k+1} από ${items.length}</span>`:''}<h3 style="margin:4px 0">${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+  app.querySelector('.back').onclick=gifts;
+}
+const H={'#doro1':say,'#doro2':()=>G[1][3](),'#doro3':()=>G[2][3]()}[location.hash];
+if(H)H();else if(S.prof)home();else welcome();
+</script>
+</body>
+</html>
