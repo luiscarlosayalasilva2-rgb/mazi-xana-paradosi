@@ -151,6 +151,7 @@ nav div{grid-template-columns:repeat(4,1fr)}nav button{font-size:10.5px}.thumb{d
 .opt.sel{border-color:#e2b65f;box-shadow:0 0 0 1px #e2b65f,0 0 28px rgba(226,182,95,.45)}.opt.sel:after{content:"✓"}
 .build .big{filter:drop-shadow(0 0 22px rgba(226,182,95,.45))}
 @media (prefers-reduced-motion:reduce){#fx{display:none!important}.hero img,.lift>*,.lift h1,.btn:after{animation:none!important}.lift h1{color:inherit;background:none}}
+.hero{background:linear-gradient(160deg,#3a2638,#150e17)}.hero img{max-height:62vh;object-position:center 40%}
 </style>
 </head>
 <body>
@@ -177,6 +178,8 @@ const today=()=>{for(let i=0;i<28;i++)if(!S.done[i])return i;return 27};
 const hero=img=>`<div class="full hero"><div class="brand">♥ ΜΑΖΙ ΞΑΝΑ</div><img src="img/${img}.jpg" alt=""></div>`;
 const cover=(img,kick,title)=>`<div class="cov"><img src="img/${img}.jpg" alt="" loading="lazy"><div><span class="kicker">${kick}</span><h3>${title}</h3></div></div>`;
 let audio=null;
+addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const n=+i.dataset.r||0;if(n<3){i.dataset.r=n+1;setTimeout(()=>{i.src=i.getAttribute('src').split('?')[0]+'?r='+(n+1)},1000*(n+1))}else i.style.visibility='hidden'},true);
+['hero','w1','w2','w3','w4'].forEach(n=>new Image().src=`img/${n}.jpg`);
 function render(html){if(audio){audio.pause();audio=null}app.innerHTML=html;app.style.animation='none';app.offsetHeight;app.style.animation='';scrollTo(0,0)}
 
 const Q=[
