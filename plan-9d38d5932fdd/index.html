@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#fbf6ee">
+<meta name="theme-color" content="#140d16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Μαζί Ξανά">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Μαζί Ξανά · Το πλάνο σου</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf6ee;--paper:#fffdf9;--ink:#33222e;--mut:#7d6a75;--plum:#5b2a47;--plum2:#3d1a30;--gold:#c8963f;--gold2:#ecd29a;--line:#eadfce;--terra:#b4604a;--serif:"Noto Serif",Georgia,serif;--sh:0 10px 30px rgba(74,34,56,.10)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -78,9 +78,46 @@ nav button.on{background:#f3e6ee;color:var(--plum)}nav svg{width:21px;height:21p
 .breath.go{animation:br 10s ease-in-out 6}@keyframes br{0%{transform:scale(.75)}40%{transform:scale(1.12)}100%{transform:scale(.75)}}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}.scale button{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);font-weight:700}.scale button.on{background:var(--plum);border-color:var(--plum);color:#fff}
 .meter{height:10px;border-radius:9px;background:#f0e6d6;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold)}
+/* PREMIUM */
+:root{--bg:#140d16;--paper:#1f1521;--ink:#f3eae2;--mut:#b4a2ae;--plum:#7c3a62;--plum2:#f7efe6;--gold:#d9ac5f;--gold2:#f1d9a4;--line:rgba(217,172,95,.2);--terra:#d0765c;--serif:"EB Garamond",Georgia,serif;--sh:0 18px 44px rgba(0,0,0,.42);--g:linear-gradient(135deg,#f4deab,#d6a655 55%,#b9883c)}
+body{background:radial-gradient(120% 60% at 50% 0,#2a1a2e 0,var(--bg) 60%) fixed}
+h1{font-size:34px;font-weight:600}h2{font-size:26px;font-weight:600}h3{font-size:20px;font-weight:600}
+.card{background:linear-gradient(160deg,#271b2a,#1b121d);border-color:var(--line)}
+.btn{background:var(--g);color:#2a1a10;box-shadow:0 12px 30px rgba(217,172,95,.28)}.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.opt{background:linear-gradient(160deg,#271b2a,#1b121d)}.bar i{background:rgba(255,255,255,.1)}
+.hero img{aspect-ratio:4/4.4}.hero:after{height:62%;background:linear-gradient(transparent,rgba(20,13,22,.75) 55%,#150e17)}
+.brand{background:rgba(20,13,22,.55);color:var(--gold2);border:1px solid rgba(241,217,164,.35)}
+.lift{margin-top:-64px}
+.today{position:relative;border-radius:28px;border-color:rgba(217,172,95,.45)}.today img{aspect-ratio:3/3.7}
+.today>div{position:absolute;inset:auto 0 0;padding:90px 22px 22px;background:linear-gradient(transparent,rgba(16,9,18,.9) 45%,#130c15)}.today h2{font-size:30px}.today .mut{color:#d8c9d0}
+.ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.09) 0)}.ring i{background:#21161f;color:var(--gold2)}
+.cov img{height:168px}.cov div{background:linear-gradient(transparent 5%,rgba(16,9,18,.93))}.cov h3{font-size:24px}
+.d{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:var(--ink)}.d.done{background:var(--g);border-color:transparent;color:#2a1a10}.d.now{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,172,95,.2)}
+.quote{background:linear-gradient(150deg,#3a2438,#251826);border:1px solid var(--line);text-align:center}.quote q{font-size:24px}.copy{background:transparent;border:1px solid var(--line);color:var(--gold2)}
+.solo{background:linear-gradient(160deg,#30202f,#20151f);border-color:var(--line)}
+.step b{border-color:var(--gold);color:var(--gold2)}
+.feel button,.scale button{border-color:rgba(255,255,255,.12)}.feel button{display:flex;flex-direction:column;align-items:center;gap:6px}.feel button.on{background:rgba(217,172,95,.16);border-color:var(--gold)}.scale button.on{background:var(--g);color:#2a1a10}
+.feel svg,.sos svg,.badge svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+textarea,input{background:#160f18;color:var(--ink);color-scheme:dark}
+nav div{background:rgba(31,21,33,.86);border-color:var(--line);box-shadow:var(--sh)}nav button.on{background:rgba(217,172,95,.14);color:var(--gold2)}
+.back{background:rgba(20,13,22,.66);color:var(--gold2);border:1px solid var(--line)}
+.meter{background:rgba(255,255,255,.08)}.meter i{background:var(--g)}
+.sos{display:flex;align-items:center;gap:15px;background:linear-gradient(135deg,#5a2230,#3a1824);border:1px solid rgba(208,118,92,.55);box-shadow:var(--sh)}.sos svg{flex:none;width:38px;height:38px;color:#f0a98f}.sos b{font-size:21px}
+.breath{background:radial-gradient(circle,#3a2438 40%,#d9ac5f);color:var(--gold2)}
+.player{background:linear-gradient(135deg,#3d2540,#24162a);border:1px solid var(--line)}.play{background:var(--g);color:#2a1a10}
+.wave{display:flex;align-items:center;gap:3px;height:30px;margin-top:4px}.wave i{flex:1;border-radius:3px;background:rgba(255,255,255,.18);height:var(--h)}.wave i.on{background:var(--gold)}
+.player small{color:var(--mut);font-size:12px;float:right}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center;font-size:11.5px;color:var(--mut)}.badge span{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.18);color:rgba(255,255,255,.25)}.badge.on{color:var(--gold2)}.badge.on span{border:0;background:var(--g);color:#2a1a10;box-shadow:0 0 22px rgba(217,172,95,.45)}
+.ch{background:linear-gradient(135deg,#3d2540,#24162a);border-bottom:1px solid var(--line)}.m.u{background:var(--g);border-color:transparent;color:#2a1a10}.cf button{background:var(--g);color:#2a1a10}#chatBtn{border-color:var(--gold)}
+#party{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:rgba(14,8,16,.94);animation:in .3s}#party h1{margin:18px 0 6px}#party .btn{max-width:300px}
+#party .medal{width:120px;height:120px;border-radius:50%;background:var(--g);display:grid;place-items:center;font:700 52px var(--serif);color:#2a1a10;box-shadow:0 0 60px rgba(217,172,95,.6);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.spark{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+#splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#140d16;animation:out .6s 1.3s forwards;pointer-events:none}#splash span{font:600 30px var(--serif);letter-spacing:.34em;color:var(--gold2);animation:in 1s}#splash i{width:90px;height:1px;background:var(--g)}@keyframes out{to{opacity:0;visibility:hidden}}
+#chatBtn{display:none}nav div{grid-template-columns:repeat(4,1fr)}nav button.nc img{width:23px;height:23px;border-radius:50%;border:1.5px solid var(--gold)}
 </style>
 </head>
 <body>
+<div id="splash"><span>ΜΑΖΙ ΞΑΝΑ</span><i></i></div>
 <div class="wrap" id="app"></div>
 <nav id="nav" hidden><div></div></nav>
 <button id="chatBtn" aria-label="Υποστήριξη 24/7"></button>
@@ -139,24 +176,27 @@ function profileTips(){
 const ICON={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',say:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z"/>',gifts:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-7-3-5 0M12 7c2-4 7-3 5 0"/>'};
 function setNav(tab){
   nav.hidden=false;
-  nav.innerHTML='<div>'+[['home','Το πλάνο'],['say','Τι να πω;'],['gifts','Τα δώρα μου']].map(x=>`<button data-t="${x[0]}" class="${x[0]===tab?'on':''}"><svg viewBox="0 0 24 24">${ICON[x[0]]}</svg>${x[1]}</button>`).join('')+'</div>';
-  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>({home,say,gifts})[b.dataset.t]());
+  nav.innerHTML='<div>'+[['home','Το πλάνο'],['say','Τι να πω;'],['gifts','Τα δώρα μου']].map(x=>`<button data-t="${x[0]}" class="${x[0]===tab?'on':''}"><svg viewBox="0 0 24 24">${ICON[x[0]]}</svg>${x[1]}</button>`).join('')+'<button class="nc"><img src="img/eleni.jpg" alt="">Ελένη</button></div>';
+  nav.querySelector('.nc').onclick=()=>document.getElementById('chatBtn').click();
+  nav.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>({home,say,gifts})[b.dataset.t]());
 }
 function home(){
   if(!S.prof)return welcome();
   setNav('home');const t=today(),n=count(),p=PAIN[S.prof.pain],d=D.days[t];
   render(hero('hero')+`<div class="lift">
   <div class="card progress"><div class="ring" style="--p:${n/28*100}"><i>${n}</i></div><div><h2>${S.prof.name?esc(S.prof.name):'Το προσωπικό σου πλάνο'}</h2><div class="mut">${n} από 28 ημέρες · με έμφαση ${p[0]}</div></div></div>
-  <button class="sos" id="fight"><b>⏸ Μόλις τσακωθήκαμε</b><span>Παύση 60″ πριν πεις κάτι</span></button>
+  <button class="sos" id="fight"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><div><b>Μόλις τσακωθήκαμε</b><span>Παύση 60″ πριν πεις κάτι</span></div></button>
   <div class="card today"><img src="img/d${pad(t)}.jpg" alt=""><div><span class="kicker">${n===28?'Ολοκλήρωσες το πλάνο':'Σήμερα · Ημέρα '+(t+1)+' · 5 λεπτά'}</span><h2 style="margin-top:6px">${esc(d[0])}</h2><p class="mut">${esc(d[1])}</p><button class="btn" id="go">Ξεκίνα τη σημερινή ημέρα →</button></div></div>
   <div class="card">${profileTips().map(x=>`<p class="mut">${x}</p>`).join('')}<button class="btn ghost" id="sos">Για ${p[1]}: ημέρες ${p[2]+1} και ${p[3]+1}</button></div>
   <div class="card solo"><span class="kicker">Η μέθοδος</span><h3 style="margin:6px 0">«Μικρές Γέφυρες 5'»</h3><p class="mut">Η <b>Σιωπηλή Απομάκρυνση</b> είναι όταν η καθημερινότητα κάνει τις κουβέντες μόνο πρακτικά θέματα και δύο άνθρωποι που νοιάζονται καταλήγουν σαν συγκάτοικοι. Δεν λύνεται με μία μεγάλη συζήτηση, αλλά με μία μικρή γέφυρα 5 λεπτών την ημέρα.</p></div>
+  ${badges()}
   ${D.weeks.map((w,k)=>`<div class="card week">${cover('w'+(k+1),'Εβδομάδα '+(k+1),w[0])}<p class="mut">${w[1]}</p><div class="days">${[0,1,2,3,4,5,6].map(j=>{const i=k*7+j;return `<button class="d ${S.done[i]?'done':i===t?'now':''}" data-d="${i}">${i+1}</button>`}).join('')}</div></div>`).join('')}
   ${count()>=7||S.week?`<div class="card"><span class="kicker">Εβδομαδιαίος απολογισμός</span><h3 style="margin:6px 0">Δες πόσο προχώρησες</h3><button class="btn" id="wk">${S.week&&S.week[week()]?'Δες τα αποτελέσματα':'3 γρήγορες ερωτήσεις'}</button></div>`:`<div class="card"><span class="kicker">Εβδομαδιαίος απολογισμός</span><p class="mut">Ανοίγει μόλις ολοκληρώσεις 7 ημέρες (${count()}/7).</p></div>`}
   <div class="card"><h3>Καθημερινή υπενθύμιση</h3><p class="mut">Διάλεξε ώρα και πρόσθεσέ τη στο ημερολόγιο του κινητού σου για 28 ημέρες.</p><input type="time" id="tm" value="${S.time||'21:00'}"><button class="btn" id="ics">Ημερολόγιο iPhone / άλλο</button><button class="btn ghost" id="gc">Google Calendar</button></div>
   <div class="card"><h3>Βάλ’ το στην αρχική οθόνη</h3><p class="mut"><b>iPhone (Safari):</b> κουμπί κοινοποίησης → «Προσθήκη στην οθόνη Αφετηρίας».<br><b>Android (Chrome):</b> μενού ⋮ → «Προσθήκη στην αρχική οθόνη».</p><a class="btn ghost" href="mazi-xana-28.pdf" download>Κατέβασε όλο το πλάνο σε PDF</a></div></div>`);
   document.getElementById('go').onclick=()=>day(t);
   document.getElementById('fight').onclick=sos;
+  const ce=document.getElementById('cert');if(ce)ce.onclick=certificate;
   const wk=document.getElementById('wk');if(wk)wk.onclick=()=>{const w=week();S.week&&S.week[w]?summary(w):checkin(w)};
   const tm=document.getElementById('tm'),rem=g=>{S.time=tm.value||'21:00';save();calendar(S.time,g)};
   document.getElementById('ics').onclick=()=>rem(false);document.getElementById('gc').onclick=()=>rem(true);
@@ -171,29 +211,48 @@ function bindCopy(){
   });
 }
 function player(i){
-  const box=document.querySelector('.player'),btn=box.querySelector('.play'),bar=box.querySelector('.track i');
+  const box=document.querySelector('.player'),btn=box.querySelector('.play'),bars=box.querySelectorAll('.wave i'),tm=box.querySelector('small');
+  const mm=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
   btn.onclick=()=>{
-    if(!audio){audio=new Audio(`audio/d${pad(i)}.mp3`);audio.ontimeupdate=()=>bar.style.width=(audio.currentTime/audio.duration*100||0)+'%';audio.onended=()=>btn.textContent='▶'}
+    if(!audio){audio=new Audio(`audio/d${pad(i)}.mp3`);audio.ontimeupdate=()=>{const r=audio.currentTime/audio.duration||0;bars.forEach((x,k)=>x.classList.toggle('on',k<r*bars.length));if(audio.duration)tm.textContent=mm(audio.currentTime)+' / '+mm(audio.duration)};audio.onended=()=>btn.textContent='▶'}
     if(audio.paused){audio.play();btn.textContent='❚❚'}else{audio.pause();btn.textContent='▶'}
   };
+}
+function party(n,then){
+  const full=n%7===0,d=document.createElement('div');d.id='party';
+  d.innerHTML=`<div class="medal">${n}</div><h1>${n===28?'Ολοκλήρωσες το ταξίδι':full?'Ολοκλήρωσες μια εβδομάδα':'Μια γέφυρα ακόμα'}</h1><p class="mut">${n} από 28 ημέρες. ${n===28?'Το πιστοποιητικό σου σε περιμένει.':'Τα μικρά βήματα κάνουν τη διαφορά.'}</p><button class="btn">Συνέχεια</button>`;
+  for(let k=0;k<44;k++){const p=document.createElement('i');p.className='spark';p.style.cssText=`left:${Math.random()*100}%;background:${['#f1d9a4','#d9ac5f','#d0765c','#f3eae2'][k%4]};animation-duration:${1.8+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;d.appendChild(p)}
+  document.body.appendChild(d);d.querySelector('button').onclick=()=>{d.remove();then()};
+}
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
+const badges=()=>`<div class="card"><span class="kicker">Τα ορόσημά σου</span><div class="badges">${D.weeks.map((w,k)=>{const on=[0,1,2,3,4,5,6].every(j=>S.done[k*7+j]);return `<div class="badge ${on?'on':''}"><span>${STAR}</span>${w[0]}</div>`}).join('')}</div>${count()===28?'<button class="btn" id="cert">Κατέβασε το πιστοποιητικό</button>':''}</div>`;
+async function certificate(){
+  const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d');await document.fonts.ready;
+  x.fillStyle='#140d16';x.fillRect(0,0,1200,1600);x.strokeStyle='#d9ac5f';x.lineWidth=4;x.strokeRect(50,50,1100,1500);x.lineWidth=1;x.strokeRect(70,70,1060,1460);
+  x.textAlign='center';const t=(s,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(s,600,y,1000)};
+  t('ΜΑΖΙ ΞΑΝΑ',260,'600 46px "EB Garamond",Georgia,serif','#f1d9a4');t('Πιστοποιητικό διαδρομής',520,'600 84px "EB Garamond",Georgia,serif','#f7efe6');
+  t(S.prof.name||'Εσύ',760,'italic 500 110px "EB Garamond",Georgia,serif','#f1d9a4');
+  t('ολοκλήρωσες τις 28 ημέρες',920,'44px "EB Garamond",Georgia,serif','#d8c9d0');t('με τη μέθοδο «Μικρές Γέφυρες 5\'»',985,'44px "EB Garamond",Georgia,serif','#d8c9d0');
+  t('28',1250,'700 170px "EB Garamond",Georgia,serif','#d9ac5f');t(new Date().toLocaleDateString('el-GR'),1420,'36px "EB Garamond",Georgia,serif','#b4a2ae');
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='mazi-xana-pistopoiitiko.png';document.body.appendChild(a);a.click();a.remove();
 }
 function day(i){
   if(!S.prof)return welcome();
   setNav('home');const d=D.days[i],f=S.feel[i];
   render(`<button class="back" aria-label="Πίσω">←</button>`+hero('d'+pad(i))+`<div class="lift">
   <span class="kicker">Εβδομάδα ${Math.floor(i/7)+1} · Ημέρα ${i+1} από 28</span><h1 style="margin:6px 0">${esc(d[0])}</h1><p class="mut" style="margin-bottom:18px">${esc(d[1])}</p>
-  <div class="player" ${i<D.audios?'':'hidden'}><button class="play">▶</button><div style="flex:1"><b>Άκου την ημέρα</b><div class="track"><i></i></div></div></div>
+  <div class="player" ${i<D.audios?'':'hidden'}><button class="play">▶</button><div style="flex:1"><b>Άκου την ημέρα</b><small></small><div class="wave">${Array.from({length:32},(_,k)=>`<i style="--h:${26+Math.round(Math.abs(Math.sin(k*1.7+i)*Math.cos(k*.6))*74)}%"></i>`).join('')}</div></div></div>
   <div class="card"><h3 style="margin-bottom:14px">Τι κάνεις σήμερα</h3>${d[2].map((s,k)=>`<div class="step"><b>${k+1}</b><span>${esc(s)}</span></div>`).join('')}</div>
   ${quote('Τι λες',d[3])}
   <div class="card avoid"><h3>Τι αποφεύγεις</h3><p>${esc(d[4])}</p></div>
   <div class="card solo"><h3>Αν ξεκινάς μόνος/η</h3><p>${esc(d[5])}</p></div>
-  <div class="card"><h3>Πώς πήγε;</h3><div class="feel">${['🙂 Καλά','😐 Ουδέτερα','😕 Δύσκολα'].map((x,k)=>`<button data-f="${k}" class="${f===k?'on':''}">${x}</button>`).join('')}</div>
+  <div class="card"><h3>Πώς πήγε;</h3><div class="feel">${[['Καλά','M8 14s1.5 2 4 2 4-2 4-2'],['Ουδέτερα','M8 15h8'],['Δύσκολα','M8 16s1.5-2 4-2 4 2 4 2']].map((x,k)=>`<button data-f="${k}" class="${f===k?'on':''}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5 ${x[1]}"/></svg>${x[0]}</button>`).join('')}</div>
   <p class="mut">Σημείωση μόνο για σένα (μένει σε αυτή τη συσκευή):</p><textarea id="note">${esc(S.note[i]||'')}</textarea></div>
   <button class="btn" id="done">${S.done[i]?'✓ Ολοκληρώθηκε (πάτησε για αναίρεση)':'Το έκανα ✓'}</button></div>`);
   app.querySelector('.back').onclick=home;
   document.getElementById('note').oninput=e=>{S.note[i]=e.target.value;save()};
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.feel[i]=+b.dataset.f;save();app.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b))});
-  document.getElementById('done').onclick=()=>{const add=!S.done[i];if(add)S.done[i]=1;else delete S.done[i];save();add&&count()%7===0?checkin(week()):home()};
+  document.getElementById('done').onclick=()=>{const add=!S.done[i];if(add)S.done[i]=1;else delete S.done[i];save();if(!add)return home();party(count(),()=>count()%7===0?checkin(week()):home())};
   player(i);bindCopy();
 }
 const SIT=['d11','d12','d24','d18','d03','d02'];
